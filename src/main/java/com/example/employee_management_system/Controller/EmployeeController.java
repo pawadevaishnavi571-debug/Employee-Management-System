@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.example.employee_management_system.entity.Employee;
 import com.example.employee_management_system.service.EmployeeService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/employees")
@@ -21,13 +22,13 @@ public class EmployeeController {
     }
 
     // Add employee
-    @PostMapping
-    public ResponseEntity<Employee> createEmployee(
-            @RequestBody Employee employee) {
+ @PostMapping
+public ResponseEntity<Employee> createEmployee(
+        @Valid @RequestBody Employee employee) {
 
-        Employee savedEmployee = employeeService.createEmployee(employee);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedEmployee);
-    }
+    Employee savedEmployee = employeeService.createEmployee(employee);
+    return ResponseEntity.status(HttpStatus.CREATED).body(savedEmployee);
+}
 
     // Get all employees
     @GetMapping
@@ -42,13 +43,13 @@ public class EmployeeController {
     }
 
     // Update employee
-    @PutMapping("/{id}")
-    public ResponseEntity<Employee> updateEmployee(
-            @PathVariable Long id,
-            @RequestBody Employee employee) {
+  @PutMapping("/{id}")
+public ResponseEntity<Employee> updateEmployee(
+        @PathVariable Long id,
+        @Valid @RequestBody Employee employee) {
 
-        return ResponseEntity.ok(employeeService.updateEmployee(id, employee));
-    }
+    return ResponseEntity.ok(employeeService.updateEmployee(id, employee));
+}
 
     // Delete employee
     @DeleteMapping("/{id}")
