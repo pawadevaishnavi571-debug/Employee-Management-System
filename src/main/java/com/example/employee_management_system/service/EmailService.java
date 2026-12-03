@@ -1,56 +1,37 @@
 
 package com.example.employee_management_system.service;
 
-import java.util.List;
-
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
-import org.springframework.http.HttpStatus;
-
-import com.example.employee_management_system.entity.Employee;
-import com.example.employee_management_system.repository.EmployeeRepository;
 
 @Service
-public class EmployeeService {
+public class EmailService {
 
-    private final EmployeeRepository employeeRepository;
+    private final JavaMailSender mailSender;
 
-    public EmployeeService(EmployeeRepository employeeRepository) {
-        this.employeeRepository = employeeRepository;
+    public EmailService(JavaMailSender mailSender) {
+        this.mailSender = mailSender;
     }
 
-    // Create employee
-    public Employee createEmployee(Employee employee) {
-        return employeeRepository.save(employee);
-    }
+    public void Sendotp(String email, String otp) {
 
-    // Get all employees
-    public List<Employee> getAllEmployees() {
-        return employeeRepository.findAll();
-    }
+        SimpleMailMessage message = new SimpleMailMessage();
 
-    // Get employee by ID
-    public Employee getEmployeeById(Long id) {
-        return employeeRepository.findById(id)
-            .orElseThrow(() -> new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Employee not found"));
-    }
+        message.setTo(email);
+        message.setSubject(
+            "Employee Management System - OTP Verification"
+        );
 
-    // Update employee
-    public Employee updateEmployee(Long id, Employee updatedEmployee) {
-        Employee employee = getEmployeeById(id);
+        message.setText(
+            "Your OTP is: " + otp +
+            "\nThis OTP is valid for 6 minutes."
+        );
 
-        employee.setName(updatedEmployee.getName());
-        employee.setEmail(updatedEmployee.getEmail());
-        employee.setDepartment(updatedEmployee.getDepartment());
-
-        return employeeRepository.save(employee);
-    }
-
-    // Delete employee
-    public void deleteEmployee(Long id) {
-        Employee employee = getEmployeeById(id);
-        employeeRepository.delete(employee);
+        mailSender.send(message);
     }
 }
+
+
+
 
