@@ -1,3 +1,4 @@
+
 package com.example.employee_management_system.Controller;
 
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,24 +14,28 @@ import com.example.employee_management_system.service.UserService;
 @RestController
 @RequestMapping("/users")
 public class UserController {
-	
-	private UserService userservice;
-	private OtpVerifiedService otpverifiedservice;
-	
-	public UserController(UserService userservice,OtpVerifiedService otpverifiedservice)
-	{    this.userservice=userservice;
-		this.otpverifiedservice=otpverifiedservice;
-	}
 
- @PostMapping("/register")
- public String registerRequest(@RequestBody RegisterRequest registerRequest)
- {
-	 return userservice.Register(registerRequest);
- }
- @PostMapping("/verify-otp")
- public void otpVerification(@RequestBody VerifiedOtpRequest verifiedotprequest)
- {
-	 otpverifiedservice.otpVerification(verifiedotprequest);
- }
+    private final UserService userService;
+    private final OtpVerifiedService otpVerifiedService;
 
-		 }
+    public UserController(
+            UserService userService,
+            OtpVerifiedService otpVerifiedService) {
+        this.userService = userService;
+        this.otpVerifiedService = otpVerifiedService;
+    }
+
+    @PostMapping("/register")
+    public String registerRequest(
+            @RequestBody RegisterRequest registerRequest) {
+        return userService.Register(registerRequest);
+    }
+
+    @PostMapping("/verify-otp")
+    public String otpVerification(
+            @RequestBody VerifiedOtpRequest verifiedOtpRequest) {
+        return otpVerifiedService.otpVerification(verifiedOtpRequest);
+    }
+}
+
+
