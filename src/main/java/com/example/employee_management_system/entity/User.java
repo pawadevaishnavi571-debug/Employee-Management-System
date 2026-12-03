@@ -1,6 +1,8 @@
 
 package com.example.employee_management_system.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -12,7 +14,10 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
+
+    @NotBlank(message = "Name is required")
+    private String name;
 
     @NotBlank(message = "Email is required")
     @Email(message = "Enter a valid email")
@@ -20,18 +25,32 @@ public class User {
     private String email;
 
     @NotBlank(message = "Password is required")
-    @Size(min = 6, message = "Password must have at least 6 characters")
+    @Size(min = 6, message = "Password must contain at least 6 characters")
     @Column(nullable = false)
     private String password;
 
     private String role;
 
-    public Long getId() {
+    private boolean verifield;
+
+    private String otp;
+
+    private LocalDateTime otpExpir;
+
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getEmail() {
@@ -57,5 +76,30 @@ public class User {
     public void setRole(String role) {
         this.role = role;
     }
+
+    public boolean isVerifield() {
+        return verifield;
+    }
+
+    public void setVerifield(boolean verifield) {
+        this.verifield = verifield;
+    }
+
+    public String getOtp() {
+        return otp;
+    }
+
+    public void setOtp(String otp) {
+        this.otp = otp;
+    }
+
+    public LocalDateTime getOtpExpir() {
+        return otpExpir;
+    }
+
+    public void setOtpExpir(LocalDateTime otpExpir) {
+        this.otpExpir = otpExpir;
+    }
 }
+
 
