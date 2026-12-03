@@ -1,3 +1,4 @@
+
 package com.example.employee_management_system.service;
 
 import java.time.LocalDateTime;
@@ -18,35 +19,49 @@ public class OtpVerifiedService {
         this.userRepository = userRepository;
     }
 
-    public String otpVerification(VerifiedOtpRequest verifiedOtpRequest) {
+    public String otpVerification(VerifiedOtpRequest request) {
 
-        Optional<User> optional =
-                userRepository.findByEmail(verifiedOtpRequest.getEmail());
-
-        if (optional.isPresent()) {
-
-            User user = optional.get();
-
-            // Check OTP
-            if (!user.getOtp().equals(verifiedOtpRequest.getOtp())) {
-                return "Invalid OTP";
-            }
-
-            // Check OTP expiry
-            if (LocalDateTime.now().isAfter(user.getOtpExpir())) {
-                return "OTP got expired";
-            }
-
-            // Verify user
-            user.setVerifield(true);
-            user.setOtp(null);
-            user.setOtpExpir(null);
-
-            userRepository.save(user);
-
-            return "OTP verified successfully";
+        if (request == null ||
+            request.getEmail() == null ||
+            request.getOtp() == null ||
+            request.getEmail().isBlank() ||
+            request.getOtp().isBlank()) {
+            return "Email and OTP are required";
         }
 
-        return "User not found";
+        Optional<User> optionalUser =
+                userRepository.findByEmail(
+                    request.getEmail().trim().toLowerCase()
+                );
+
+        if (optionalUser.isEmpty()) {
+            return "User not found";
+        }
+
+        User user = optionalUser.get();
+
+        if (user.isVerifield()) {
+            return "Account is already verified";
+        }
+
+        if (user.getOtp() == null || user.getOtpExpir() == null) {
+            return "OTP is invalid. Please register again";
+        }
+
+        if (!user.getOtp().equals(request.getOtp())) {
+            return "Invalid OTP";
+        }
+
+        if (LocalDateTime.now().isAfter(user.getOtpExpir())) {
+            return "OTP has expired";
+        }
+
+        user.setVerifield(true);
+        user.setOtp(null);
+        user.setOtpExpir(null);
+
+        userRepository.save(user);
+
+        return "OTP verified successfully";
     }
 }
