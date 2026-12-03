@@ -19,24 +19,26 @@ public class EmployeeService {
         this.employeeRepository = employeeRepository;
     }
 
-    // Create employee
+    // 1. Create Employee
     public Employee createEmployee(Employee employee) {
         return employeeRepository.save(employee);
     }
 
-    // Get all employees
+    // 2. Get All Employees
     public List<Employee> getAllEmployees() {
         return employeeRepository.findAll();
     }
 
-    // Get employee by ID
+    // 3. Get Employee By ID
     public Employee getEmployeeById(Long id) {
         return employeeRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Employee not found"));
+                        HttpStatus.NOT_FOUND,
+                        "Employee not found with ID: " + id
+                ));
     }
 
-    // Update employee
+    // 4. Update Employee
     public Employee updateEmployee(Long id, Employee updatedEmployee) {
 
         Employee employee = getEmployeeById(id);
@@ -48,10 +50,13 @@ public class EmployeeService {
         return employeeRepository.save(employee);
     }
 
-    // Delete employee
+    // 5. Delete Employee
     public void deleteEmployee(Long id) {
+
         Employee employee = getEmployeeById(id);
+
         employeeRepository.delete(employee);
     }
 }
+
 
